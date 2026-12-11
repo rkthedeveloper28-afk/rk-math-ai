@@ -1,16 +1,16 @@
 {
   "name": "rk-math-ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "RK Math AI Scientific Calculator & Step-by-Step Solver",
   "main": "index.html",
   "scripts": {
-    "build": "echo 'Static build ready'"
+    "build": "echo 'Ready'"
   },
   "dependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/core": "^6.0.0"
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.0.0"
+    "@capacitor/cli": "6.1.2"
   }
 }
