@@ -27,7 +27,9 @@ jobs:
       - name: Prepare www directory
         run: |
           mkdir -p www
-          cp index.html style.css app.js manifest.json sw.js www/
+          cp index.html style.css app.js www/
+          if [ -f "manifest.json" ]; then cp manifest.json www/; fi
+          if [ -f "sw.js" ]; then cp sw.js www/; fi
           if [ -f "logo.png.png" ]; then cp logo.png.png www/; fi
 
       - name: Install Capacitor dependencies
@@ -38,21 +40,24 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Apply custom app icon (if logo.png.png exists)
+      - name: Validate & apply custom app icon
         run: |
-          if [ -f "logo.png.png" ]; then
+          if [ -f "logo.png.png" ] && file logo.png.png | grep -q "PNG image data"; then
+            echo "Valid PNG detected — applying custom RK Math AI launcher icon"
             for dir in android/app/src/main/res/mipmap-*; do
               cp logo.png.png "$dir/ic_launcher.png"
               cp logo.png.png "$dir/ic_launcher_round.png"
               cp logo.png.png "$dir/ic_launcher_foreground.png"
             done
+          else
+            echo "Warning: logo.png.png is missing or not a valid PNG (likely LFS pointer). Keeping default icon so build succeeds."
           fi
 
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload RK-Math-AI.apk
         uses: actions/upload-artifact@v4
