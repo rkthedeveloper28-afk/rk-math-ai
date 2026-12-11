@@ -1,0 +1,9 @@
+{
+  "appId": "com.rkgroup.rkmathai",
+  "appName": "RK Math AI",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
