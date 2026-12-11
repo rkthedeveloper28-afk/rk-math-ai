@@ -18,11 +18,12 @@
         <img src="./logo.png.png" alt="RK Math AI" class="app-logo" onerror="this.style.display='none'" />
         <div>
           <h1>RK Math AI</h1>
-          <span class="badge">OFFLINE STEP-BY-STEP ENGINE</span>
+          <span class="badge">SCIENTIFIC SOLVER • v1.1</span>
         </div>
       </div>
       <div class="top-controls">
-        <button id="toggleKbBtn" class="pill-btn" title="Toggle System Keyboard">⌨️ System KB: OFF</button>
+        <button id="toggleKbBtn" class="pill-btn" title="Toggle System Keyboard">⌨️ KB: OFF</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings & Updates" aria-label="Settings">⚙️</button>
       </div>
     </header>
 
@@ -142,6 +143,32 @@
         <button class="key eq" data-action="solve">SOLVE</button>
       </div>
     </section>
+  </div>
+
+  <!-- Settings & Update Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ Settings &amp; App Updates</h3>
+        <button id="closeSettingsBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Sync the latest code, solver features, and UI updates directly from <strong>RK Group of Industries</strong> GitHub cloud.
+        </p>
+        <div class="info-row">
+          <span>Installed Version:</span>
+          <strong>v1.1 (RK Math AI)</strong>
+        </div>
+        <div class="info-row">
+          <span>Source Repository:</span>
+          <strong>rkthedeveloper28-afk/rk-math-ai</strong>
+        </div>
+
+        <button id="checkUpdateBtn" class="update-btn">🔄 Check for Updates &amp; Sync Now</button>
+        <p id="updateStatus" class="update-status"></p>
+      </div>
+    </div>
   </div>
 
   <script src="./app.js"></script>
