@@ -1,0 +1,16 @@
+{
+  "name": "RK Math AI",
+  "short_name": "RK Math AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "description": "Scientific Calculator and Step-by-Step Math Solver by RK Group of Industries",
+  "icons": [
+    {
+      "src": "./logo.png.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
