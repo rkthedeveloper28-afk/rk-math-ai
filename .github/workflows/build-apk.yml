@@ -11,72 +11,61 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '20'
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v5
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
-      - name: Prepare www directory
+      - name: Prepare www folder & Capacitor config
         run: |
-          ls -la
           mkdir -p www
           for f in index.html style.css app.js manifest.json sw.js logo.png.png logo.png; do
-            if [ -f "$f" ]; then
-              cp "$f" www/
-              echo "Copied $f"
-            fi
+            if [ -f "$f" ]; then cp "$f" www/; fi
           done
-          if [ ! -f "www/index.html" ]; then
-            echo "ERROR: index.html is missing from repository root!"
-            exit 1
-          fi
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.rkgroup.rkmathai",
+            "appName": "RK Math AI",
+            "webDir": "www",
+            "server": {
+              "url": "https://rkthedeveloper28-afk.github.io/rk-math-ai/",
+              "cleartext": true,
+              "errorPath": "index.html"
+            }
+          }
+          EOF
 
-      - name: Install Capacitor dependencies
-        run: |
-          npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+      - name: Install Capacitor 6
+        run: npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2
 
-      - name: Initialize & sync Android platform
+      - name: Add Android & Sync
         run: |
-          if [ ! -f "capacitor.config.json" ]; then
-            npx cap init "RK Math AI" "com.rkgroup.rkmathai" --web-dir www
-          fi
           npx cap add android
           npx cap sync android
 
-      - name: Validate & apply custom app icon
+      - name: Apply custom PNG icon if valid
         run: |
-          ICON_FILE=""
           if [ -f "logo.png.png" ] && file logo.png.png | grep -q "PNG image data"; then
-            ICON_FILE="logo.png.png"
-          elif [ -f "logo.png" ] && file logo.png | grep -q "PNG image data"; then
-            ICON_FILE="logo.png"
-          fi
-
-          if [ -n "$ICON_FILE" ]; then
-            echo "Applying valid PNG icon: $ICON_FILE"
             for dir in android/app/src/main/res/mipmap-*; do
-              cp "$ICON_FILE" "$dir/ic_launcher.png"
-              cp "$ICON_FILE" "$dir/ic_launcher_round.png"
-              cp "$ICON_FILE" "$dir/ic_launcher_foreground.png"
+              cp logo.png.png "$dir/ic_launcher.png"
+              cp logo.png.png "$dir/ic_launcher_round.png"
+              cp logo.png.png "$dir/ic_launcher_foreground.png"
             done
-          else
-            echo "No valid PNG icon found — using default Android launcher icon."
           fi
 
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug
 
       - name: Upload RK-Math-AI.apk
         uses: actions/upload-artifact@v4
