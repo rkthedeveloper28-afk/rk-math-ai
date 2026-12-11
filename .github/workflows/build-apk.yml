@@ -11,46 +11,65 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Prepare www directory
         run: |
+          ls -la
           mkdir -p www
-          cp index.html style.css app.js www/
-          if [ -f "manifest.json" ]; then cp manifest.json www/; fi
-          if [ -f "sw.js" ]; then cp sw.js www/; fi
-          if [ -f "logo.png.png" ]; then cp logo.png.png www/; fi
+          for f in index.html style.css app.js manifest.json sw.js logo.png.png logo.png; do
+            if [ -f "$f" ]; then
+              cp "$f" www/
+              echo "Copied $f"
+            fi
+          done
+          if [ ! -f "www/index.html" ]; then
+            echo "ERROR: index.html is missing from repository root!"
+            exit 1
+          fi
 
       - name: Install Capacitor dependencies
-        run: npm install
-
-      - name: Add Android platform & sync
         run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Initialize & sync Android platform
+        run: |
+          if [ ! -f "capacitor.config.json" ]; then
+            npx cap init "RK Math AI" "com.rkgroup.rkmathai" --web-dir www
+          fi
           npx cap add android
           npx cap sync android
 
       - name: Validate & apply custom app icon
         run: |
+          ICON_FILE=""
           if [ -f "logo.png.png" ] && file logo.png.png | grep -q "PNG image data"; then
-            echo "Valid PNG detected — applying custom RK Math AI launcher icon"
+            ICON_FILE="logo.png.png"
+          elif [ -f "logo.png" ] && file logo.png | grep -q "PNG image data"; then
+            ICON_FILE="logo.png"
+          fi
+
+          if [ -n "$ICON_FILE" ]; then
+            echo "Applying valid PNG icon: $ICON_FILE"
             for dir in android/app/src/main/res/mipmap-*; do
-              cp logo.png.png "$dir/ic_launcher.png"
-              cp logo.png.png "$dir/ic_launcher_round.png"
-              cp logo.png.png "$dir/ic_launcher_foreground.png"
+              cp "$ICON_FILE" "$dir/ic_launcher.png"
+              cp "$ICON_FILE" "$dir/ic_launcher_round.png"
+              cp "$ICON_FILE" "$dir/ic_launcher_foreground.png"
             done
           else
-            echo "Warning: logo.png.png is missing or not a valid PNG (likely LFS pointer). Keeping default icon so build succeeds."
+            echo "No valid PNG icon found — using default Android launcher icon."
           fi
 
       - name: Build Debug APK
