@@ -1,0 +1,303 @@
+:root {
+  --bg: #090d16;
+  --panel: #111827;
+  --panel-alt: #1e293b;
+  --border: #283548;
+  --primary: #38bdf8;
+  --accent: #34d399;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 540px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.app-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.brand h1 {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.badge {
+  font-size: 0.65rem;
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.pill-btn {
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.mode-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.screen-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#mathInput {
+  flex: 1;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  font-size: 1.05rem;
+  font-family: "Courier New", monospace;
+}
+
+#mathInput:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.solve-btn {
+  background: var(--primary);
+  color: #090d16;
+  border: none;
+  border-radius: 8px;
+  padding: 0 1rem;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.result-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.res-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.res-label {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.res-val {
+  font-size: 1rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.res-val.accent {
+  color: var(--accent);
+}
+
+.steps-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.steps-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.steps-list {
+  margin-top: 0.55rem;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #e2e8f0;
+}
+
+.keypad-wrapper {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.keypad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  gap: 0.4rem;
+}
+
+.page-switch {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.page-btn {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-btn.active {
+  background: var(--primary);
+  color: #090d16;
+  border-color: var(--primary);
+}
+
+.action-keys {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.action-keys .key {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.42rem;
+}
+
+.keypad-grid.hidden {
+  display: none;
+}
+
+.key {
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.key:active {
+  transform: scale(0.95);
+  background: #334155;
+}
+
+.key.num {
+  background: #172033;
+  font-size: 1.05rem;
+}
+
+.key.fn {
+  color: var(--primary);
+  font-size: 0.86rem;
+}
+
+.key.op {
+  color: var(--warn);
+}
+
+.key.eq {
+  background: var(--accent);
+  color: #090d16;
+  font-weight: 800;
+}
+
+.key.danger {
+  color: var(--danger);
+}
+
+.key.warn {
+  color: var(--warn);
+}
