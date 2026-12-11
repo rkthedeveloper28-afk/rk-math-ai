@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RK Math AI | Scientific Calculator & Step-by-Step Solver</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png.png" />
+  <link rel="apple-touch-icon" href="./logo.png.png" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./logo.png.png" alt="RK Math AI" class="app-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>RK Math AI</h1>
+          <span class="badge">OFFLINE STEP-BY-STEP ENGINE</span>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button id="toggleKbBtn" class="pill-btn" title="Toggle System Keyboard">⌨️ System KB: OFF</button>
+      </div>
+    </header>
+
+    <!-- Mode Selector -->
+    <nav class="mode-tabs" id="modeTabs">
+      <button class="mode-btn active" data-mode="calc">Calculator / Algebra</button>
+      <button class="mode-btn" data-mode="diff">Differentiate (d/dx)</button>
+      <button class="mode-btn" data-mode="int">Integrate (∫ dx)</button>
+    </nav>
+
+    <!-- Display Screen -->
+    <section class="screen-box">
+      <div class="input-row">
+        <input
+          type="text"
+          id="mathInput"
+          placeholder="e.g., x^2 - 5x + 6 = 0 or sin(30) + 3/4"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          readonly
+        />
+        <button id="solveBtn" class="solve-btn">SOLVE</button>
+      </div>
+
+      <!-- Dual Result Output (Fraction & Decimal) -->
+      <div class="result-strip">
+        <div class="res-card">
+          <span class="res-label">EXACT / FRACTION</span>
+          <div id="exactOut" class="res-val">—</div>
+        </div>
+        <div class="res-card">
+          <span class="res-label">DECIMAL / FLOAT</span>
+          <div id="floatOut" class="res-val accent">—</div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Execution Log -->
+      <details class="steps-panel" open>
+        <summary>Execution Steps &amp; Breakdown</summary>
+        <ol id="stepsList" class="steps-list">
+          <li>Enter an expression or equation and tap <strong>SOLVE</strong>.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- Two-Page Scientific Keypad -->
+    <section class="keypad-wrapper">
+      <div class="keypad-header">
+        <div class="page-switch">
+          <button id="page1Btn" class="page-btn active">Page 1 (Main)</button>
+          <button id="page2Btn" class="page-btn">Page 2 (Trig / Calculus)</button>
+        </div>
+        <div class="action-keys">
+          <button class="key danger" data-action="clear">AC</button>
+          <button class="key warn" data-action="back">⌫</button>
+        </div>
+      </div>
+
+      <!-- Page 1: Core Numbers, Algebra, Powers & Fractions -->
+      <div id="keypadPage1" class="keypad-grid">
+        <button class="key fn" data-insert="x">x</button>
+        <button class="key fn" data-insert="^2">x²</button>
+        <button class="key fn" data-insert="^">xʸ</button>
+        <button class="key fn" data-insert="sqrt(">√</button>
+        <button class="key fn" data-insert="=">=</button>
+
+        <button class="key num" data-insert="7">7</button>
+        <button class="key num" data-insert="8">8</button>
+        <button class="key num" data-insert="9">9</button>
+        <button class="key op" data-insert="(">(</button>
+        <button class="key op" data-insert=")">)</button>
+
+        <button class="key num" data-insert="4">4</button>
+        <button class="key num" data-insert="5">5</button>
+        <button class="key num" data-insert="6">6</button>
+        <button class="key op" data-insert="*">×</button>
+        <button class="key op" data-insert="/">÷</button>
+
+        <button class="key num" data-insert="1">1</button>
+        <button class="key num" data-insert="2">2</button>
+        <button class="key num" data-insert="3">3</button>
+        <button class="key op" data-insert="+">+</button>
+        <button class="key op" data-insert="-">−</button>
+
+        <button class="key num" data-insert="0">0</button>
+        <button class="key num" data-insert=".">.</button>
+        <button class="key fn" data-insert="pi">π</button>
+        <button class="key fn" data-insert="e">e</button>
+        <button class="key eq" data-action="solve">=</button>
+      </div>
+
+      <!-- Page 2: Trigonometry, Logs, Inverse & Calculus Helpers -->
+      <div id="keypadPage2" class="keypad-grid hidden">
+        <button class="key fn" data-insert="sin(">sin</button>
+        <button class="key fn" data-insert="cos(">cos</button>
+        <button class="key fn" data-insert="tan(">tan</button>
+        <button class="key fn" data-insert="log(">log₁₀</button>
+        <button class="key fn" data-insert="ln(">ln</button>
+
+        <button class="key fn" data-insert="asin(">sin⁻¹</button>
+        <button class="key fn" data-insert="acos(">cos⁻¹</button>
+        <button class="key fn" data-insert="atan(">tan⁻¹</button>
+        <button class="key fn" data-insert="abs(">|x|</button>
+        <button class="key fn" data-insert="!">n!</button>
+
+        <button class="key fn" data-insert="x^3">x³</button>
+        <button class="key fn" data-insert="1/">1/x</button>
+        <button class="key fn" data-insert="%">%</button>
+        <button class="key fn" data-insert="[">[</button>
+        <button class="key fn" data-insert="]">]</button>
+
+        <button class="key fn" data-insert="deg(">deg</button>
+        <button class="key fn" data-insert="rad(">rad</button>
+        <button class="key fn" data-insert=" + ">+ term</button>
+        <button class="key fn" data-insert=" - ">− term</button>
+        <button class="key eq" data-action="solve">SOLVE</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
