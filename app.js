@@ -4,6 +4,57 @@ const exactOut = document.getElementById("exactOut");
 const floatOut = document.getElementById("floatOut");
 const stepsList = document.getElementById("stepsList");
 
+// Settings & Auto-Update Modal
+const settingsModal = document.getElementById("settingsModal");
+const settingsBtn = document.getElementById("settingsBtn");
+const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+const checkUpdateBtn = document.getElementById("checkUpdateBtn");
+const updateStatus = document.getElementById("updateStatus");
+
+settingsBtn.addEventListener("click", () => {
+  updateStatus.textContent = "";
+  settingsModal.classList.remove("hidden");
+});
+
+closeSettingsBtn.addEventListener("click", () => {
+  settingsModal.classList.add("hidden");
+});
+
+settingsModal.addEventListener("click", (e) => {
+  if (e.target === settingsModal) settingsModal.classList.add("hidden");
+});
+
+checkUpdateBtn.addEventListener("click", async () => {
+  checkUpdateBtn.disabled = true;
+  updateStatus.style.color = "#38bdf8";
+  updateStatus.textContent = "Checking GitHub for latest updates...";
+
+  try {
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) {
+        await reg.unregister();
+      }
+    }
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      for (const key of keys) {
+        await caches.delete(key);
+      }
+    }
+    updateStatus.style.color = "#34d399";
+    updateStatus.textContent = "Cache cleared! Reloading latest version...";
+    setTimeout(() => {
+      const cleanUrl = window.location.href.split("?")[0];
+      window.location.replace(`${cleanUrl}?v=${Date.now()}`);
+    }, 800);
+  } catch (err) {
+    updateStatus.style.color = "#f87171";
+    updateStatus.textContent = "Could not verify network. Reloading...";
+    setTimeout(() => window.location.reload(true), 800);
+  }
+});
+
 // Mode Switching
 document.getElementById("modeTabs").addEventListener("click", (e) => {
   if (!e.target.classList.contains("mode-btn")) return;
@@ -47,10 +98,10 @@ toggleKbBtn.addEventListener("click", () => {
   if (isReadOnly) {
     inputEl.removeAttribute("readonly");
     inputEl.focus();
-    toggleKbBtn.textContent = "⌨️ System KB: ON";
+    toggleKbBtn.textContent = "⌨️ KB: ON";
   } else {
     inputEl.setAttribute("readonly", "true");
-    toggleKbBtn.textContent = "⌨️ System KB: OFF";
+    toggleKbBtn.textContent = "⌨️ KB: OFF";
   }
 });
 
@@ -115,10 +166,8 @@ function evalArithmetic(raw, steps) {
   let expr = raw.replace(/\s+/g, "");
   steps.push(`Normalize expression: <code>${expr}</code>`);
 
-  // Handle factorial n!
   expr = expr.replace(/(\d+)!/g, (_, n) => factorial(Number(n)));
 
-  // Replace math constants & functions (degrees default for trig)
   const degToRad = (d) => (d * Math.PI) / 180;
   const radToDeg = (r) => (r * 180) / Math.PI;
 
@@ -161,7 +210,7 @@ function evalArithmetic(raw, steps) {
   };
 }
 
-// Quadratic & Linear Equation Solver (ax^2 + bx + c = 0)
+// Quadratic & Linear Equation Solver
 function solveEquation(raw, steps) {
   let clean = raw.replace(/\s+/g, "").replace(/\*\*/g, "^");
   steps.push(`Parse equation: <code>${clean}</code>`);
@@ -169,18 +218,15 @@ function solveEquation(raw, steps) {
   let [lhs, rhs] = clean.split("=");
   if (rhs === undefined) rhs = "0";
 
-  // Move RHS to LHS
   let poly = rhs === "0" ? lhs : `${lhs}-(${rhs})`;
   steps.push(`Standardize to f(x) = 0: <code>${poly} = 0</code>`);
 
-  // Expand simple -(...)
   poly = poly.replace(/-\(([^)]+)\)/g, (_, inner) => {
     return inner.replace(/(^|[+-])([^+-]+)/g, (__, sign, term) => {
       return (sign === "-" ? "+" : "-") + term;
     });
   });
 
-  // Extract coefficients a, b, c
   let a = 0, b = 0, c = 0;
   const terms = poly.match(/[+-]?[^+-]+/g) || [];
 
@@ -202,7 +248,6 @@ function solveEquation(raw, steps) {
     throw new Error("No variable x found to solve.");
   }
 
-  // Linear case: bx + c = 0
   if (a === 0) {
     const x = -c / b;
     steps.push(`Linear equation: x = -c / b = ${-c} / ${b}`);
@@ -212,7 +257,6 @@ function solveEquation(raw, steps) {
     };
   }
 
-  // Quadratic case: ax^2 + bx + c = 0
   const D = b * b - 4 * a * c;
   steps.push(`Calculate discriminant: Δ = b² - 4ac = (${b})² - 4(${a})(${c}) = <strong>${D}</strong>`);
 
@@ -249,7 +293,6 @@ function solveCalculus(raw, mode, steps) {
   let clean = raw.replace(/\s+/g, "").replace(/\*\*/g, "^");
   steps.push(`Input function: <code>f(x) = ${clean}</code>`);
 
-  // Common trig/log rules
   const specialDiff = {
     "sin(x)": ["cos(x)", "Standard derivative rule: d/dx[sin(x)] = cos(x)"],
     "cos(x)": ["-sin(x)", "Standard derivative rule: d/dx[cos(x)] = -sin(x)"],
@@ -274,7 +317,6 @@ function solveCalculus(raw, mode, steps) {
     return { exact: specialInt[clean][0], float: specialInt[clean][0] };
   }
 
-  // Power Rule Term-by-Term
   const terms = clean.match(/[+-]?[^+-]+/g) || [];
   const outTerms = [];
 
