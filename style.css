@@ -71,14 +71,37 @@ body {
   letter-spacing: 0.05em;
 }
 
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .pill-btn {
   background: var(--panel-alt);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.35rem 0.7rem;
+  padding: 0.38rem 0.7rem;
   font-size: 0.75rem;
   cursor: pointer;
+}
+
+.icon-btn {
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.icon-btn:hover {
+  border-color: var(--primary);
 }
 
 .mode-tabs {
@@ -253,8 +276,9 @@ body {
   gap: 0.42rem;
 }
 
-.keypad-grid.hidden {
-  display: none;
+.keypad-grid.hidden,
+.hidden {
+  display: none !important;
 }
 
 .key {
@@ -300,4 +324,81 @@ body {
 
 .key.warn {
   color: var(--warn);
+}
+
+/* Settings Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.modal-header h3 {
+  font-size: 1rem;
+}
+
+.modal-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  background: var(--bg);
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 0.5rem;
+}
+
+.update-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  background: var(--primary);
+  color: #090d16;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.update-btn:active {
+  transform: scale(0.98);
+}
+
+.update-status {
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-align: center;
+  min-height: 1.2rem;
 }
